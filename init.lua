@@ -820,9 +820,10 @@ require('lazy').setup({
   },
 
   -- Colorscheme: prefer the local `orng-nvim` checkout (Cloudflare-inspired,
-  -- hosted on an internal GitLab so not portable). Fall back to `tokyonight`
-  -- on machines that don't have it. Both specs use mutually-exclusive `cond`
-  -- guards so lazy loads exactly one.
+  -- hosted on an internal GitLab so not portable). Fall back to
+  -- `github_dark_default` (matches Rex's Merino Dark terminal palette:
+  -- #0d1117 bg / #e6edf3 fg) on machines that don't have it. Both specs use
+  -- mutually-exclusive `cond` guards so lazy loads exactly one.
 
   { -- Primary: orng (used when ~/src/orng-nvim is cloned locally)
     dir = '~/src/orng-nvim',
@@ -841,20 +842,23 @@ require('lazy').setup({
     end,
   },
 
-  { -- Fallback: tokyonight (used when orng is not checked out)
-    'folke/tokyonight.nvim',
+  { -- Fallback: github_dark_default (matches Rex's Merino Dark theme)
+    'projekt0n/github-nvim-theme',
+    name = 'github-theme',
     cond = function() return vim.fn.isdirectory(vim.fn.expand '~/src/orng-nvim') == 0 end,
+    lazy = false,
     priority = 1000,
     config = function()
-      ---@diagnostic disable-next-line: missing-fields
-      require('tokyonight').setup {
-        styles = {
-          comments = { italic = false },
-          keywords = { italic = false },
+      require('github-theme').setup {
+        options = {
+          styles = {
+            comments = 'NONE',
+            keywords = 'NONE',
+          },
         },
       }
 
-      vim.cmd.colorscheme 'tokyonight-night'
+      vim.cmd.colorscheme 'github_dark_default'
       vim.cmd.hi 'Comment gui=none'
     end,
   },
